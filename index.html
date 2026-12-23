@@ -1,0 +1,121 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Introducing: FOLIO magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,800;1,400&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;color-scheme:dark}body{background:#000;color:#f4f4f4;font:300 16px/1.7 Montserrat,sans-serif;overflow-x:hidden}
+h1,h2,legend.big{font-family:'Bodoni Moda',Didot,serif;font-weight:400;line-height:1.05;text-align:center}h1{font-size:clamp(2rem,6vw,4.5rem)}h2{font-size:clamp(2.4rem,8vw,6rem)}
+section{min-height:100svh;padding:8vh 6vw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;text-align:center}
+.mood h2{font-size:clamp(3rem,11vw,9rem)}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:min(1000px,100%);perspective:1200px}
+.board i{aspect-ratio:3/4;background-size:cover;background-position:center;transform:rotateY(var(--r,0deg)) translateY(var(--y,0))}
+#chic h2{font-style:italic}#chic i{--a:linear-gradient(160deg,#efe9e1,#a89f94)}#chic i:nth-child(even){--a:linear-gradient(20deg,#111,#4a4642)}
+#experimental h2{font-family:Montserrat;font-weight:300;letter-spacing:.2em;font-size:clamp(1.6rem,7vw,6rem)}#experimental i{--a:conic-gradient(from 40deg,#ff4fd8,#3df5ff,#e8ff47,#ff4fd8);border-radius:50% 50% 0 50%}
+#avant h2{font-weight:800}#avant i{--a:linear-gradient(115deg,#c1121f 45%,#000 45% 60%,#eee 60%);clip-path:polygon(0 8%,100% 0,75% 100%,8% 88%)}
+#brutalist h2{font-family:Montserrat;font-weight:500;text-transform:uppercase}#brutalist i{--a:repeating-linear-gradient(0deg,#777 0 38px,#222 38px 46px);border:6px solid #ddd}
+label{display:block}input[type=range]{width:min(420px,80vw);accent-color:#fff;height:40px}output{font:2rem 'Bodoni Moda',serif}
+input[type=radio],input[type=checkbox]{accent-color:#fff;width:20px;height:20px;vertical-align:middle;margin-right:8px}
+fieldset{border:0;display:flex;flex-direction:column;gap:.8rem;text-align:left;max-width:560px;width:100%}legend{margin:0 auto 1.5rem}legend.big{font-size:clamp(2rem,6vw,3.5rem)}
+input[type=text],input[type=email]{width:100%;background:none;border:0;border-bottom:1px solid #888;color:#fff;font:inherit;padding:14px 0}
+button,.btn{background:#fff;color:#000;border:0;padding:16px 36px;font:500 1rem Montserrat,sans-serif;cursor:pointer;text-decoration:none}
+#logo{max-width:220px}
+@media(max-width:700px){.board{grid-template-columns:1fr 1fr}}
+
+#gl{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none}
+#light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 45% 65% at var(--lx,50%) 35%,var(--tint,#fff3),transparent 70%);transition:--tint .6s}
+section,form{position:relative;z-index:1}#hero{justify-content:space-between;padding:6vh 4vw;cursor:grab}h1{font-size:clamp(2rem,6vw,4.5rem)}
+.big-word{position:fixed;left:0;bottom:-.2em;font:800 22vw 'Bodoni Moda',serif;color:#ffffff0b;white-space:nowrap;pointer-events:none}
+.mood .board{display:block;position:relative;height:300px;width:200px;transform-style:preserve-3d;margin:0 60px}
+.mood .board i{position:absolute;inset:0;clip-path:none;transform:rotateY(var(--r)) translateZ(170px)}
+.ring{perspective:1100px;padding:45px 0 20px}
+@media(min-width:900px){.mood{width:58%}.mood:nth-child(even){margin-left:42%}.mood h2{font-size:clamp(3rem,6vw,6rem)}#experimental h2{font-size:3rem}}
+@media(max-width:899px){.mood{padding-top:34svh}}
+.mood .board{width:min(520px,100%);height:400px;margin:0}.ring{width:100%;display:flex;justify-content:center;perspective:900px;padding:10px 0}
+.mood .board i{inset:auto;left:50%;top:50%;width:54px;height:72px;margin:-36px 0 0 -27px;border-width:2px;transform:none;will-change:transform}
+.board b{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(#fff 0 4%,#fff5 12%,transparent 65%)}
+.wall{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-auto-rows:min(4.6vh,48px);grid-auto-flow:dense;gap:8px;width:min(600px,100%)}
+.mood .wall i{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0;transition:transform .7s cubic-bezier(.2,1.2,.3,1) var(--d),opacity .3s var(--d);cursor:zoom-in;outline-offset:3px}
+.mood .wall.open i{transform:none;opacity:1}
+.mood .wall.open i:hover,.mood .wall.open i:focus{transform:scale(1.6);z-index:3;transition-delay:0s;box-shadow:0 12px 40px #000c}
+.wall b{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;pointer-events:none;border-radius:50%;background:radial-gradient(#fff 0 3%,#fff6 14%,transparent 65%);transition:opacity .8s .3s}.wall.open b{opacity:0}
+@media(prefers-reduced-motion:reduce){.mood .wall i{transition:none!important}}
+</style></head><body>
+<div id="light"></div><canvas id="gl" aria-label="The FOLIO magazine in 3D"></canvas><div class="big-word" aria-hidden="true">FOLIO</div>
+<section id="hero"><h1>Introducing: FOLIO magazine</h1><p>Drag to spin. Scroll to take it with you.</p></section>
+<section><h2>We want YOU as our creative director</h2><p>Help design our magazine with this questionnaire. FOLIO bridges education and the fashion industry, and is created by a team at the Fashion Retail Academy, London.</p><a class="btn" href="#chic">Start directing</a></section>
+<form id="f">
+<div id="moods"></div>
+<section><fieldset><legend class="big">Would you submit your work to be featured and credited?</legend>
+<label><input type="checkbox" name="feature" value="FLIX folio">FLIX folio: photography</label>
+<label><input type="checkbox" name="feature" value="FASHION folio">FASHION folio: design and styling</label>
+<label><input type="checkbox" name="feature" value="FEED folio">FEED folio: social media and journalism</label>
+<label><input type="checkbox" name="feature" value="FISKAL folio">FISKAL folio: business and frugalism</label>
+<label><input type="checkbox" name="feature" value="Not right now">Not right now</label></fieldset></section>
+<section><img id="logo" src="logo.png" alt="FOLIO" onerror="this.remove()"><fieldset><legend class="big">Sign your direction</legend>
+<input type="text" name="name" placeholder="Name" aria-label="Name" required autocomplete="name">
+<input type="email" name="email" placeholder="Email" aria-label="Email" required autocomplete="email">
+<input type="text" name="instagram" placeholder="Instagram handle" aria-label="Instagram handle">
+<input type="checkbox" name="botcheck" hidden>
+<label><input type="checkbox" required>I agree to FOLIO storing these details and contacting me about the magazine.</label>
+<button>Send my direction</button><p id="msg" role="status"></p></fieldset></section></form>
+<script src="model.js"></script>
+<script>
+const KEY='ae1684ee-de67-4bef-b194-9889b6a59f5d'; // Web3Forms key
+const M=[['chic','Chic'],['experimental','Experimental'],['avant','Avant garde'],['brutalist','Brutalist']];
+moods.innerHTML=M.map(([id,n])=>`<section class="mood" id="${id}"><h2>${n}</h2><div class="wall"></div><label>How much do you want to see this in FOLIO?<br><input type="range" min="0" max="10" value="5" name="${n} rating" oninput="this.nextElementSibling.value=this.value+' / 10'"><output>5 / 10</output></label><label><input type="radio" name="favourite" value="${n}" required>Make this my one favourite</label></section>`).join('');
+
+// collage: finds id-1, id-2... (png or jpg); add x after the number (chic-3x.jpg) for a bigger tile
+const SIZES=[[2,4],[2,3],[1,3],[2,3],[1,3]];
+function fill(id,list){const w=document.querySelector('#'+id+' .wall');w.innerHTML='<b></b>';
+list.forEach((p,n)=>{const c=document.createElement('i'),[x,y]=p.big?[3,5]:SIZES[n%5];c.tabIndex=0;c.style.gridArea=`span ${y}/span ${x}`;c.style.setProperty('--d',n*45+'ms');
+c.style.background=p.src?`url("${p.src}") center/${p.src.endsWith('png')?'contain':'cover'} no-repeat`:'var(--a)';w.append(c)});aim(w)}
+function aim(w){w.querySelectorAll('i').forEach(c=>{c.style.setProperty('--dx',w.clientWidth/2-c.offsetLeft-c.offsetWidth/2+'px');c.style.setProperty('--dy',w.clientHeight/2-c.offsetTop-c.offsetHeight/2+'px')})}
+M.forEach(([id])=>{fill(id,Array.from({length:8},(_,n)=>({big:n===0})));const found=[];
+const next=(n,k=0)=>{const names=[n+'.png',n+'.jpg',n+'x.png',n+'x.jpg'];if(k===4){if(found.length)fill(id,found);return}
+const im=new Image();im.onload=()=>{found.push({src:`${id}-${names[k]}`,big:k>1});next(n+1)};im.onerror=()=>next(n,k+1);im.src=`${id}-${names[k]}`};next(1)});
+// burst open just before the section fills the screen; close again once it has gone
+function burst(){document.querySelectorAll('.mood').forEach(m=>{const r=m.getBoundingClientRect(),w=m.querySelector('.wall');
+if(r.top<innerHeight*.25&&r.bottom>innerHeight*.4)w.classList.add('open');else if(r.top>innerHeight*.6||r.bottom<0)w.classList.remove('open')})}
+addEventListener('scroll',burst,{passive:true});addEventListener('resize',()=>{document.querySelectorAll('.wall').forEach(aim);burst()});burst();
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+const G=gl.getContext('webgl',{alpha:true,antialias:true});
+const sh=(t,src)=>{const o=G.createShader(t);G.shaderSource(o,src);G.compileShader(o);return o},P_=G.createProgram();
+G.attachShader(P_,sh(G.VERTEX_SHADER,`attribute vec3 p,n;attribute vec2 u;uniform vec3 at,ro;uniform float sc,ar;varying vec3 N;varying vec2 U;
+mat3 rx(float a){return mat3(1,0,0,0,cos(a),sin(a),0,-sin(a),cos(a));}mat3 ry(float a){return mat3(cos(a),0,-sin(a),0,1,0,sin(a),0,cos(a));}mat3 rz(float a){return mat3(cos(a),sin(a),0,-sin(a),cos(a),0,0,0,1);}
+void main(){mat3 R=rx(ro.x)*rz(ro.z)*ry(ro.y);vec3 v=R*p*sc+at;v.z-=10.;N=R*n;U=u;gl_PointSize=2.;gl_Position=vec4(v.x*3.732/ar,v.y*3.732,-v.z*1.002-.2,-v.z);}`));
+G.attachShader(P_,sh(G.FRAGMENT_SHADER,`precision mediump float;varying vec3 N;varying vec2 U;uniform sampler2D tx;uniform vec3 col;uniform float tex,flat_;
+void main(){vec3 c=tex>.5?texture2D(tx,U).rgb:col;vec3 n=normalize(N+1e-5);if(!gl_FrontFacing)n=-n;float l=.75+.3*max(dot(n,normalize(vec3(.2,.6,.8))),0.);float g=.12*pow(max(dot(n,normalize(vec3(.4,.3,1.))),0.),30.);gl_FragColor=flat_>.5?vec4(.6,.6,.6,.6):vec4(c*l+g,1.);}`));
+G.linkProgram(P_);if(!G.getProgramParameter(P_,G.LINK_STATUS))throw new Error(G.getProgramInfoLog(P_));G.useProgram(P_);G.enable(G.DEPTH_TEST);
+const U=n=>G.getUniformLocation(P_,n),AL=n=>G.getAttribLocation(P_,n),uat=U('at'),uro=U('ro'),usc=U('sc'),uas=U('ar'),ucol=U('col'),utex=U('tex'),uflat=U('flat_');
+const buf=(data,T=Float32Array,t=G.ARRAY_BUFFER)=>{const b=G.createBuffer();G.bindBuffer(t,b);G.bufferData(t,new T(data),G.STATIC_DRAW);return b};
+const attr=(n,b,s)=>{const i=AL(n);G.bindBuffer(G.ARRAY_BUFFER,b);G.enableVertexAttribArray(i);G.vertexAttribPointer(i,s,G.FLOAT,false,0,0)};
+const meshes=D.map(q=>{const m={p:buf(q.p),n:buf(q.n),u:buf(q.u),i:buf(q.i,Uint16Array,G.ELEMENT_ARRAY_BUFFER),len:q.i.length,c:q.c};
+if(q.t){const im=new Image();im.onload=()=>{const t=G.createTexture();G.bindTexture(G.TEXTURE_2D,t);G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,im);[G.TEXTURE_WRAP_S,G.TEXTURE_WRAP_T].forEach(k=>G.texParameteri(G.TEXTURE_2D,k,G.CLAMP_TO_EDGE));G.texParameteri(G.TEXTURE_2D,G.TEXTURE_MIN_FILTER,G.LINEAR);m.t=t};im.src=q.t}return m});
+const pts=[];for(let i=0;i<600;i++)pts.push((Math.random()-.5)*12,(Math.random()-.5)*8,(Math.random()-.5)*6);const dust=buf(pts);
+function size_(){const d=Math.min(devicePixelRatio,2);gl.width=gl.clientWidth*d;gl.height=gl.clientHeight*d;G.viewport(0,0,gl.width,gl.height)}addEventListener('resize',size_);size_();
+let spin=0,vel=0,drag=null,mx=0,my=0,cur;
+addEventListener('pointerdown',e=>{if(!e.target.closest('input,label,button,a'))drag=e.clientX});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(drag!==null){vel=(e.clientX-drag)*.012;spin+=vel;drag=e.clientX}});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,()=>drag=null));
+
+const tints={chic:'#e8d5bd44',experimental:'#d04cff55',avant:'#e0102955',brutalist:'#ffffff30'};
+function frame(t){
+const secs=[...document.querySelectorAll('section')],h=innerHeight,wide=innerWidth>=900,asp=gl.clientWidth/gl.clientHeight,half=2.68*asp;
+const pose=s=>{const i=secs.indexOf(s);if(i===0)return[0,-.15,1,0];if(i===1)return[0,0,.25,Math.PI*2];
+if(s.classList.contains('mood'))return wide?[(i%2?-1:1)*half*.6,0,.8,i*Math.PI*2+(i%2?.45:-.45)]:[0,1.55,.45,i*Math.PI*2];
+return[wide?(i%2?.7:-.7)*half:0,wide?0:1.8,wide?.6:.3,i*Math.PI*2+Math.PI]};
+let a=0;while(a<secs.length-1&&secs[a+1].getBoundingClientRect().top<=0)a++;
+const A=secs[a],B=secs[a+1]||A,top=A.getBoundingClientRect().top;let p=B===A?0:Math.min(1,Math.max(0,-top/(B.getBoundingClientRect().top-top)));p=p*p*(3-2*p);
+const P=pose(A),Q=pose(B),v=P.map((x,i)=>x+(Q[i]-x)*p);
+if(!calm&&drag===null){spin+=vel;vel*=.94;if(a===0)spin+=.008}
+const scale=v[2]*Math.min(1,asp*1.5),dark=i=>i===1?0:1;gl.style.opacity=dark(a)+(dark(secs.indexOf(B))-dark(a))*p;
+const near=p<.5?A:B;light.style.setProperty('--tint',tints[near.id]||(secs.indexOf(near)===1?'#0000':'#ffffff33'));light.style.setProperty('--lx',(50+v[0]/half*50)+'%');
+
+G.clear(G.COLOR_BUFFER_BIT|G.DEPTH_BUFFER_BIT);G.uniform1f(uas,asp);
+G.uniform1f(uflat,1);G.uniform1f(usc,1);G.uniform3f(uat,0,0,0);G.uniform3f(uro,0,calm?0:scrollY*.0004+t*.00002,0);attr('p',dust,3);G.disableVertexAttribArray(AL('n'));G.disableVertexAttribArray(AL('u'));G.drawArrays(G.POINTS,0,600);
+G.uniform1f(uflat,0);G.uniform1f(usc,scale);G.uniform3f(uat,v[0],v[1]+(calm?0:Math.sin(t/900)*.06),0);G.uniform3f(uro,my*.25,v[3]+spin+mx*.4,-.06);
+for(const m of meshes){attr('p',m.p,3);attr('n',m.n,3);attr('u',m.u,2);G.bindBuffer(G.ELEMENT_ARRAY_BUFFER,m.i);G.uniform3fv(ucol,m.c);G.uniform1f(utex,m.t?1:0);if(m.t)G.bindTexture(G.TEXTURE_2D,m.t);G.drawElements(G.TRIANGLES,m.len,G.UNSIGNED_SHORT,0)}
+requestAnimationFrame(frame)}requestAnimationFrame(frame);
+}catch(e){console.error(e);light.insertAdjacentHTML('afterend','<p style="position:fixed;bottom:0">3D isn’t available in this browser.</p>')}
+f.onsubmit=async e=>{e.preventDefault();if(KEY==='YOUR_ACCESS_KEY'){msg.textContent='This form isn’t connected to an email inbox yet.';return}const d=new FormData(f),o={access_key:KEY,subject:'New FOLIO creative director',...Object.fromEntries(d)};o.feature=d.getAll('feature').join(', ')||'None chosen';
+msg.textContent='Sending…';try{const r=await(await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})).json();if(!r.success)throw 0;msg.textContent='Sent. Thank you for directing FOLIO.';f.querySelector('button').disabled=true}catch{msg.textContent='That didn’t send. Please try again.'}};
+</script></body></html>
